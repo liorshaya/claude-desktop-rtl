@@ -13,8 +13,11 @@ const SELECTORS = {
   // claude.ai renders `className: isStreaming ? "progressive-markdown" : "standard-markdown"`
   // and swaps the class in place at stream end (an attribute-only mutation; the observer
   // watches class for exactly that swap). `.prose` kept as a fallback for other surfaces.
+  // `.epitaxy-*` is Claude Code's renderer inside Claude Desktop — a separate surface
+  // from the classic chat, with its own class names. Listing it here is what makes every
+  // JS pass (including the Latin-opener override, §3.2/§8.K) reach it too.
   messageRoot:
-    '.standard-markdown, .progressive-markdown, .font-claude-response, .font-claude-message, [data-testid="user-message"], .prose',
+    '.standard-markdown, .progressive-markdown, .epitaxy-markdown, .epitaxy-user-turn, .font-claude-response, .font-claude-message, [data-testid="user-message"], .prose',
   // The chat input (ProseMirror contenteditable) and the message-EDIT box. Editing reuses
   // a contenteditable, so the composer selector covers it; textarea kept for safety.
   composer: '[contenteditable="true"], div.ProseMirror[contenteditable]',
